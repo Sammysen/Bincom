@@ -1,0 +1,17 @@
+<label>Local government<select id="lga" required><option value="">Choose a local government</option>
+{% for l in lgas %}<option value="{{ l.lga_id }}">{{ l.lga_name }}</option>{% endfor %}</select></label>
+<label>Ward<select id="ward" name="ward" required disabled></select></label>
+{{ wards|json_script:"wards" }}
+<script>
+const $ = id => document.getElementById(id);
+const read = id => JSON.parse($(id).textContent);
+function fill(select, items, text, id, hint) {
+  select.replaceChildren(new Option(hint, ""), ...items.map(i => new Option(i[text], i[id])));
+  select.disabled = !items.length;
+}
+$("lga").onchange = () => {
+  fill($("ward"), read("wards").filter(w => w.lga_id == $("lga").value), "ward_name", "uniqueid", "Choose a ward");
+  $("ward").dispatchEvent(new Event("change"));
+};
+fill($("ward"), [], "", "", "Choose a local government first");
+</script>

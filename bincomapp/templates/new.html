@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block c %}on{% endblock %}
+{% block body %}
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post">{% csrf_token %}{% include "chain.html" %}
+<label>Polling unit name<input name="name" maxlength="50" required value="{{ post.name }}"></label>
+<label>Polling unit number<input name="code" maxlength="50" required placeholder="e.g. DT1708099" value="{{ post.code }}"></label>
+<label>Your name<input name="user" maxlength="50" required value="{{ post.user }}"></label>
+<h2>Votes for each party</h2>
+{% for party, value in parties %}<label>{{ party }}<input type="number" name="{{ party }}" min="0" max="10000000" required value="{{ value }}"></label>{% endfor %}
+<button>Save results</button></form>
+{{ post.ward|json_script:"old" }}
+<script>
+const old = read("wards").find(w => w.uniqueid == read("old"));
+if (old) { $("lga").value = old.lga_id; $("lga").onchange(); $("ward").value = old.uniqueid; }
+</script>
+{% endblock %}

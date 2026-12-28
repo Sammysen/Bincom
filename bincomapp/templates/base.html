@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delta State election results, 2011</title>
+<style>
+body{font:17px/1.5 system-ui,sans-serif;max-width:46rem;margin:auto;padding:1rem;color:#17251c;background:#fff}
+header{border-bottom:6px double #0b6b3a}
+nav a{display:inline-block;margin:0 1rem .5rem 0;color:#0b6b3a}
+nav a.on{font-weight:700;text-decoration-thickness:3px}
+label{display:block;margin:.7rem 0;font-weight:600}
+select,input,button{display:block;width:100%;box-sizing:border-box;font:inherit;padding:.55rem;margin-top:.2rem}
+button{background:#0b6b3a;color:#fff;border:0;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:1rem;font-variant-numeric:tabular-nums}
+td,th{padding:.45rem;border-bottom:1px solid #ccd8d0;text-align:right}
+td:first-child,th:first-child{text-align:left}
+.note{background:#eef5f0;padding:.7rem}.error{background:#fdecea;padding:.7rem}
+</style></head><body>
+<header><h1>Delta State results, 2011</h1>
+<nav><a href="{% url 'pu' %}" class="{% block a %}{% endblock %}">Polling unit</a>
+<a href="{% url 'lga' %}" class="{% block b %}{% endblock %}">LGA total</a>
+<a href="{% url 'new' %}" class="{% block c %}{% endblock %}">Add polling unit</a></nav></header>
+{% block body %}{% endblock %}
+</body></html>

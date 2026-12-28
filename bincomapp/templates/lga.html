@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block b %}on{% endblock %}
+{% block body %}
+<form><label>Local government<select name="lga" required onchange="this.form.submit()">
+<option value="">Choose a local government</option>
+{% for l in lgas %}<option value="{{ l.lga_id }}" {% if l.lga_id == lga.lga_id %}selected{% endif %}>{{ l.lga_name }}</option>{% endfor %}
+</select></label><noscript><button>Show total</button></noscript></form>
+{% if lga %}<h2>{{ lga.lga_name }}</h2>
+<p>{{ counted }} of {{ units }} listed polling units have results.</p>
+<table><tr><th>Party</th><th>Sum of units</th><th>Announced by LGA</th><th>Difference</th></tr>
+{% for party, summed, announced, diff in rows %}<tr><td>{{ party }}</td><td>{{ summed|default_if_none:"-" }}</td><td>{{ announced|default_if_none:"-" }}</td><td>{{ diff|default_if_none:"-" }}</td></tr>{% endfor %}
+<tr><th>Total</th><th>{{ total }}</th><th></th><th></th></tr></table>{% endif %}
+{% endblock %}
